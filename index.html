@@ -15,7 +15,7 @@
     --link: #1f5fbf;
     --chip: #eef1f5;
     --shadow: 0 4px 18px rgba(20, 30, 50, 0.08);
-    --hero: linear-gradient(150deg, #13233f 0%, #1f4f8a 55%, #2f7fc4 100%);
+    --hero: linear-gradient(150deg, #0f2a22 0%, #17473a 55%, #226452 100%);
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -36,7 +36,13 @@
   a { color: var(--link); }
   .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
 
-  header { background: var(--hero); color: #fff; padding: 52px 0 56px; }
+  header { position: relative; overflow: hidden; background: var(--hero); color: #fff; padding: 52px 0 56px; }
+  /* One of my hiking photos (Fleckenstein castle), fading in on the right */
+  header::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: min(62%, 760px);
+                  background: url(hero.jpg) center / cover;
+                  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 35%, #000 75%);
+                  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 35%, #000 75%); }
+  header .wrap { position: relative; z-index: 1; }
   header h1 { margin: 0 0 8px; font-size: 38px; letter-spacing: -0.5px; }
   header p { margin: 0; max-width: 620px; font-size: 19px; opacity: 0.92; }
 
@@ -61,7 +67,8 @@
             background: #d4572a; padding: 8px 18px; border-radius: 24px; }
   .coffee:hover { background: #bf4a20; }
   footer { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
-  @media (max-width: 520px) { header h1 { font-size: 30px; } header p { font-size: 17px; } }
+  @media (max-width: 520px) { header h1 { font-size: 30px; } header p { font-size: 17px; }
+                              header::after { width: 100%; opacity: 0.4; } }
 </style>
 </head>
 <body>
