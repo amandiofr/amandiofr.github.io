@@ -6,6 +6,12 @@
 <title>PhotoExtractor</title>
 <meta name="description" content="Digitise old photo albums: take each photo out of a scanned page, perfectly straight.">
 <link rel="canonical" href="https://amandiofr.github.io/PhotoExtractor/">
+<link rel="alternate" hreflang="en" href="https://amandiofr.github.io/PhotoExtractor/">
+<link rel="alternate" hreflang="fr" href="https://amandiofr.github.io/fr/PhotoExtractor/">
+<link rel="alternate" hreflang="x-default" href="https://amandiofr.github.io/PhotoExtractor/">
+<script>/* French browser, first visit: French page */ (function () { try {
+  if (!localStorage.getItem('lang') && /^fr/i.test(navigator.language || '')) location.replace('https://amandiofr.github.io/fr/PhotoExtractor/');
+} catch (e) {} })();</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amandiofr.github.io/PhotoExtractor/">
 <meta property="og:title" content="PhotoExtractor">
@@ -21,7 +27,7 @@
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--brand)}@media (prefers-color-scheme:dark){a{color:#9cc8ff}}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-header nav{position:absolute;top:16px;left:0;right:0}header nav a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:16px;text-decoration:none;padding:8px 16px 8px 12px;border-radius:24px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}header nav a:hover{background:rgba(255,255,255,.28)}
+header nav{position:absolute;top:16px;left:0;right:0}header nav .wrap{display:flex;justify-content:space-between;gap:8px}header nav a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:16px;text-decoration:none;padding:8px 16px 8px 12px;border-radius:24px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}header nav a:hover{background:rgba(255,255,255,.28)}
 header{position:relative;background:var(--hero);color:#fff;padding:76px 0 64px;text-align:center}
 header .icon{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
 header h1{margin:18px 0 6px;font-size:40px;letter-spacing:-.5px}
@@ -59,7 +65,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </head>
 <body>
 <header>
-  <nav><div class="wrap" style="text-align:left"><a href="../">&larr; All apps</a></div></nav>
+  <nav><div class="wrap"><a href="../">&larr; All apps</a><a href="https://amandiofr.github.io/fr/PhotoExtractor/" lang="fr" onclick="try{localStorage.setItem('lang','fr')}catch(e){}">Français</a></div></nav>
   <div class="wrap">
     <svg class="icon" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#8e4dbf"/><rect x="9" y="12" width="38" height="32" rx="3" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.55"/><g transform="rotate(-8 28 28)"><rect x="17" y="19" width="22" height="17" rx="2" fill="#fff"/><path d="M19 34l6-7 4 5 3-3 5 5z" fill="#8e4dbf"/></g></svg>
     <h1>PhotoExtractor</h1>
@@ -103,7 +109,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <li>Open a scanned page, click the four edges of a photo, then Extract: the photo is saved as page_01_Extractored.jpg.</li>
     </ul>
   </section>
-  <nav class="pnav"><a class="pn prev" href="../GpxManager/"><span class="lbl">&larr; Previous</span><span class="nm"><img src="../icons/gpxmanager.png" alt="">GpxManager</span></a><a class="pn next" href="../BestPics/"><span class="lbl">Next &rarr;</span><span class="nm"><img src="../icons/bestpics.png" alt="">BestPics</span></a></nav>
+  <nav class="pnav"><a class="pn prev" href="https://amandiofr.github.io/GpxManager/"><span class="lbl">&larr; Previous</span><span class="nm"><img src="../icons/gpxmanager.png" alt="">GpxManager</span></a><a class="pn next" href="https://amandiofr.github.io/BestPics/"><span class="lbl">Next &rarr;</span><span class="nm"><img src="../icons/bestpics.png" alt="">BestPics</span></a></nav>
 </main>
 <footer>
   <div class="wrap">

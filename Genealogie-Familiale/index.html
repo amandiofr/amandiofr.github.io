@@ -6,6 +6,12 @@
 <title>Généalogie Familiale</title>
 <meta name="description" content="A private family website to keep its memory alive: much more than a family tree.">
 <link rel="canonical" href="https://amandiofr.github.io/Genealogie-Familiale/">
+<link rel="alternate" hreflang="en" href="https://amandiofr.github.io/Genealogie-Familiale/">
+<link rel="alternate" hreflang="fr" href="https://amandiofr.github.io/fr/Genealogie-Familiale/">
+<link rel="alternate" hreflang="x-default" href="https://amandiofr.github.io/Genealogie-Familiale/">
+<script>/* French browser, first visit: French page */ (function () { try {
+  if (!localStorage.getItem('lang') && /^fr/i.test(navigator.language || '')) location.replace('https://amandiofr.github.io/fr/Genealogie-Familiale/');
+} catch (e) {} })();</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amandiofr.github.io/Genealogie-Familiale/">
 <meta property="og:title" content="Généalogie Familiale">
@@ -21,7 +27,7 @@
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--brand)}@media (prefers-color-scheme:dark){a{color:#9cc8ff}}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-header nav{position:absolute;top:16px;left:0;right:0}header nav a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:16px;text-decoration:none;padding:8px 16px 8px 12px;border-radius:24px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}header nav a:hover{background:rgba(255,255,255,.28)}
+header nav{position:absolute;top:16px;left:0;right:0}header nav .wrap{display:flex;justify-content:space-between;gap:8px}header nav a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:16px;text-decoration:none;padding:8px 16px 8px 12px;border-radius:24px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}header nav a:hover{background:rgba(255,255,255,.28)}
 header{position:relative;background:var(--hero);color:#fff;padding:76px 0 64px;text-align:center}
 header .icon{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
 header h1{margin:18px 0 6px;font-size:40px;letter-spacing:-.5px}
@@ -59,9 +65,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </head>
 <body>
 <header>
-  <nav><div class="wrap" style="text-align:left"><a href="../">&larr; All apps</a></div></nav>
+  <nav><div class="wrap"><a href="../">&larr; All apps</a><a href="https://amandiofr.github.io/fr/Genealogie-Familiale/" lang="fr" onclick="try{localStorage.setItem('lang','fr')}catch(e){}">Français</a></div></nav>
   <div class="wrap">
-    <img class="icon plain" src="../icons/genealogie.png" alt="Généalogie Familiale icon">
+    <img class="icon plain" src="../icons/genealogie.png" alt="Généalogie Familiale">
     <h1>Généalogie Familiale</h1>
     <p class="tagline">A private family website to keep its memory alive: much more than a family tree.</p>
     <a class="download" href="https://github.com/amandiofr/Genealogie-Familiale/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Download</a>
@@ -112,7 +118,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <li>The full step-by-step guide (hosting, database, optional Google map and translation) is on the GitHub page: <a href="https://github.com/amandiofr/Genealogie-Familiale#readme">click here</a>.</li>
     </ul>
   </section>
-  <nav class="pnav"><a class="pn prev" href="../KodiMoveMovie/"><span class="lbl">&larr; Previous</span><span class="nm"><img src="../icons/kodimovemovie.png" alt="">KodiMoveMovie</span></a><a class="pn next" href="../BLRando/"><span class="lbl">Next &rarr;</span><span class="nm"><img src="../BLRando/icon.png" alt="">BLRando</span></a></nav>
+  <nav class="pnav"><a class="pn prev" href="https://amandiofr.github.io/KodiMoveMovie/"><span class="lbl">&larr; Previous</span><span class="nm"><img src="../icons/kodimovemovie.png" alt="">KodiMoveMovie</span></a><a class="pn next" href="https://amandiofr.github.io/BLRando/"><span class="lbl">Next &rarr;</span><span class="nm"><img src="../BLRando/icon.png" alt="">BLRando</span></a></nav>
 </main>
 <footer>
   <div class="wrap">

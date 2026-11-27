@@ -13,6 +13,12 @@
 <meta property="og:image" content="https://amandiofr.github.io/hero/1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/blrando.png">
+<link rel="alternate" hreflang="en" href="https://amandiofr.github.io/">
+<link rel="alternate" hreflang="fr" href="https://amandiofr.github.io/fr/">
+<link rel="alternate" hreflang="x-default" href="https://amandiofr.github.io/">
+<script>/* French browser, first visit: French page */ (function () { try {
+  if (!localStorage.getItem('lang') && /^fr/i.test(navigator.language || '')) location.replace('https://amandiofr.github.io/fr/');
+} catch (e) {} })();</script>
 <style>
   :root {
     --bg: #f5f6f8;
@@ -54,6 +60,10 @@
   header::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1;
                    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); opacity: 0.07; mix-blend-mode: overlay; pointer-events: none; }
   header .wrap { position: relative; z-index: 2; }
+  .lang { position: absolute; top: 16px; right: 16px; z-index: 3; color: #fff; font-weight: 600; font-size: 15px;
+          text-decoration: none; padding: 6px 14px; border-radius: 20px;
+          background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); }
+  .lang:hover { background: rgba(255,255,255,0.28); }
   header h1 { margin: 0 0 8px; font-size: 38px; letter-spacing: -0.5px; }
   header p { margin: 0; max-width: 620px; font-size: 19px; opacity: 0.92; }
 
@@ -87,6 +97,7 @@
 <body>
 
 <header>
+  <a class="lang" href="fr/" lang="fr" onclick="try{localStorage.setItem('lang','fr')}catch(e){}">Français</a>
   <div class="wrap">
     <h1>Apps and tools</h1>
     <p>Small, free apps that do one thing well: for hiking, browsing, photos and GPS tracks.</p>
