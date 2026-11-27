@@ -37,12 +37,15 @@
   .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
 
   header { position: relative; overflow: hidden; background: var(--hero); color: #fff; padding: 52px 0 56px; }
-  /* One of my hiking photos (Fleckenstein castle), fading in on the right */
+  /* One of my hiking photos, picked at random on each visit, fading in on the right */
   header::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: min(62%, 760px);
-                  background: url(hero.jpg) center / cover;
-                  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 35%, #000 75%);
-                  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 35%, #000 75%); }
-  header .wrap { position: relative; z-index: 1; }
+                  background: var(--hero-img, url(hero/1.jpg)) center / cover;
+                  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.000) 0.0%, rgba(0,0,0,0.007) 4.2%, rgba(0,0,0,0.028) 8.5%, rgba(0,0,0,0.061) 12.8%, rgba(0,0,0,0.104) 17.0%, rgba(0,0,0,0.156) 21.2%, rgba(0,0,0,0.216) 25.5%, rgba(0,0,0,0.282) 29.7%, rgba(0,0,0,0.352) 34.0%, rgba(0,0,0,0.425) 38.2%, rgba(0,0,0,0.500) 42.5%, rgba(0,0,0,0.575) 46.8%, rgba(0,0,0,0.648) 51.0%, rgba(0,0,0,0.718) 55.2%, rgba(0,0,0,0.784) 59.5%, rgba(0,0,0,0.844) 63.8%, rgba(0,0,0,0.896) 68.0%, rgba(0,0,0,0.939) 72.2%, rgba(0,0,0,0.972) 76.5%, rgba(0,0,0,0.993) 80.8%, rgba(0,0,0,1.000) 85.0%);
+                  mask-image: linear-gradient(to right, rgba(0,0,0,0.000) 0.0%, rgba(0,0,0,0.007) 4.2%, rgba(0,0,0,0.028) 8.5%, rgba(0,0,0,0.061) 12.8%, rgba(0,0,0,0.104) 17.0%, rgba(0,0,0,0.156) 21.2%, rgba(0,0,0,0.216) 25.5%, rgba(0,0,0,0.282) 29.7%, rgba(0,0,0,0.352) 34.0%, rgba(0,0,0,0.425) 38.2%, rgba(0,0,0,0.500) 42.5%, rgba(0,0,0,0.575) 46.8%, rgba(0,0,0,0.648) 51.0%, rgba(0,0,0,0.718) 55.2%, rgba(0,0,0,0.784) 59.5%, rgba(0,0,0,0.844) 63.8%, rgba(0,0,0,0.896) 68.0%, rgba(0,0,0,0.939) 72.2%, rgba(0,0,0,0.972) 76.5%, rgba(0,0,0,0.993) 80.8%, rgba(0,0,0,1.000) 85.0%); }
+  /* Very light grain over the whole header: hides the banding of dark gradients */
+  header::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1;
+                   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); opacity: 0.07; mix-blend-mode: overlay; pointer-events: none; }
+  header .wrap { position: relative; z-index: 2; }
   header h1 { margin: 0 0 8px; font-size: 38px; letter-spacing: -0.5px; }
   header p { margin: 0; max-width: 620px; font-size: 19px; opacity: 0.92; }
 
@@ -70,6 +73,8 @@
   @media (max-width: 520px) { header h1 { font-size: 30px; } header p { font-size: 17px; }
                               header::after { width: 100%; opacity: 0.4; } }
 </style>
+<script>/* random header photo */ (function () { var n = 1 + Math.floor(Math.random() * 6);
+  document.documentElement.style.setProperty('--hero-img', 'url(hero/' + n + '.jpg)'); })();</script>
 </head>
 <body>
 
