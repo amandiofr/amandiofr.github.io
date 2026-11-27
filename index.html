@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>amandiofr — apps and tools</title>
+<meta name="description" content="Small, free apps and tools: hiking map, browser, flashlight, photo and GPS track tools.">
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --text: #1c2330;
+    --muted: #5d6676;
+    --line: #e1e5eb;
+    --link: #1f5fbf;
+    --chip: #eef1f5;
+    --shadow: 0 4px 18px rgba(20, 30, 50, 0.08);
+    --hero: linear-gradient(150deg, #13233f 0%, #1f4f8a 55%, #2f7fc4 100%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #10141a;
+      --surface: #181e26;
+      --text: #e7ecf3;
+      --muted: #9aa5b5;
+      --line: #263040;
+      --link: #7fb2ff;
+      --chip: #222b37;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--link); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+  header { background: var(--hero); color: #fff; padding: 52px 0 56px; }
+  header h1 { margin: 0 0 8px; font-size: 38px; letter-spacing: -0.5px; }
+  header p { margin: 0; max-width: 620px; font-size: 19px; opacity: 0.92; }
+
+  main.wrap { padding-top: 36px; padding-bottom: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+          box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .top { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .top img, .top svg { width: 56px; height: 56px; border-radius: 14px; flex: 0 0 auto; }
+  .top h2 { margin: 0; font-size: 20px; }
+  .chip { display: inline-block; font-size: 13px; color: var(--muted); background: var(--chip);
+          border-radius: 20px; padding: 1px 10px; margin-top: 3px; }
+  .card p { margin: 0 0 16px; color: var(--muted); flex: 1; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px;
+         padding: 8px 16px; border-radius: 22px; border: 1px solid var(--line); color: var(--text); }
+  .btn.main { background: #1f5fbf; border-color: #1f5fbf; color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.main { background: #3b7be0; border-color: #3b7be0; } }
+
+  footer { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  @media (max-width: 520px) { header h1 { font-size: 30px; } header p { font-size: 17px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Apps and tools</h1>
+    <p>Small, free apps that do one thing well: for hiking, browsing, photos and GPS tracks.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <div class="card">
+      <div class="top">
+        <img src="icons/blrando.png" alt="">
+        <div><h2>BLRando</h2><span class="chip">Android · Galaxy Watch</span></div>
+      </div>
+      <p>A hiking map for your phone, also on your Samsung Galaxy Watch. Follow your track, get warned when you
+        stray, record your hike.</p>
+      <div class="links">
+        <a class="btn main" href="https://amandiofr.github.io/BLRando/">Discover</a>
+        <a class="btn" href="https://github.com/amandiofr/BLRando/releases/latest/download/BLRando.apk">Download</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <img src="icons/blbrowser.png" alt="">
+        <div><h2>BLBrowser</h2><span class="chip">Android · Android TV</span></div>
+      </div>
+      <p>A full-screen browser with nothing around the page: no address bar, no tabs. Ads, trackers and cookie
+        banners are blocked.</p>
+      <div class="links">
+        <a class="btn main" href="https://github.com/amandiofr/BLBrowser-releases">Discover</a>
+        <a class="btn" href="https://github.com/amandiofr/BLBrowser-releases/releases/latest/download/BLBrowser.apk">Download</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <svg viewBox="0 0 56 56" aria-hidden="true">
+          <rect width="56" height="56" rx="14" fill="#0e7c66"/>
+          <rect x="13" y="16" width="30" height="24" rx="4" fill="none" stroke="#fff" stroke-width="3"/>
+          <circle cx="28" cy="28" r="6" fill="none" stroke="#fff" stroke-width="3"/>
+          <path d="M21 16l3-4h8l3 4" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M38 45l5-5M43 45l-5-5" stroke="#ffd54f" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div><h2>Photo Compressor</h2><span class="chip">Android</span></div>
+      </div>
+      <p>Free up phone storage in one tap: your photos are compressed on the phone, no cloud, no visible loss
+        of quality.</p>
+      <div class="links">
+        <a class="btn main" href="https://github.com/amandiofr/PhotoCompressor">Discover</a>
+        <a class="btn" href="https://github.com/amandiofr/PhotoCompressor/releases/latest">Download</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <img src="icons/lanterna.png" alt="">
+        <div><h2>Lanterna</h2><span class="chip">Android</span></div>
+      </div>
+      <p>A flashlight and nothing else: tap the icon to light up, tap again to turn off. No screen, no ads.</p>
+      <div class="links">
+        <a class="btn main" href="https://github.com/amandiofr/lanterna">Discover</a>
+        <a class="btn" href="https://github.com/amandiofr/lanterna/releases/latest">Download</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <img src="icons/gpxmanager.png" alt="">
+        <div><h2>GpxManager</h2><span class="chip">Windows</span></div>
+      </div>
+      <p>See your GPS tracks on a map and clean them up: remove noise, see the stats, edit and merge tracks.</p>
+      <div class="links">
+        <a class="btn main" href="https://github.com/amandiofr/GpxManager">Discover</a>
+        <a class="btn" href="https://github.com/amandiofr/GpxManager/releases/latest">Download</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <svg viewBox="0 0 56 56" aria-hidden="true">
+          <rect width="56" height="56" rx="14" fill="#8e4dbf"/>
+          <rect x="9" y="12" width="38" height="32" rx="3" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.55"/>
+          <g transform="rotate(-8 28 28)">
+            <rect x="17" y="19" width="22" height="17" rx="2" fill="#fff"/>
+            <path d="M19 34l6-7 4 5 3-3 5 5z" fill="#8e4dbf"/>
+          </g>
+        </svg>
+        <div><h2>PhotoExtractor</h2><span class="chip">Windows</span></div>
+      </div>
+      <p>Digitise old photo albums: take each photo out of a scanned page, straightened, one clean picture per photo.</p>
+      <div class="links">
+        <a class="btn main" href="https://github.com/amandiofr/PhotoExtractor">Discover</a>
+        <a class="btn" href="https://github.com/amandiofr/PhotoExtractor/releases/latest">Download</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <img src="icons/kodimovemovie.png" alt="">
+        <div><h2>KodiMoveMovie</h2><span class="chip">Kodi add-on</span></div>
+      </div>
+      <p>Move a movie to another folder from Kodi's menu, without losing its poster, summary and other details.</p>
+      <div class="links">
+        <a class="btn main" href="https://github.com/amandiofr/KodiMoveMovie">Discover</a>
+        <a class="btn" href="https://github.com/amandiofr/KodiMoveMovie/releases/latest">Download</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <img src="icons/genealogie.png" alt="">
+        <div><h2>Généalogie Familiale</h2><span class="chip">Web, self-hosted</span></div>
+      </div>
+      <p>A family website to keep its memory alive: family tree, photos, stories, recipes and more.</p>
+      <div class="links">
+        <a class="btn main" href="https://github.com/amandiofr/Genealogie-Familiale">Discover</a>
+        <a class="btn" href="https://github.com/amandiofr/Genealogie-Familiale/releases/latest">Download</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">All these projects are free, with their source code on <a href="https://github.com/amandiofr">GitHub</a>.</div>
+</footer>
+
+</body>
+</html>
