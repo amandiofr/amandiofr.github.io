@@ -33,7 +33,7 @@ ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
 ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
 ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
 code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:15px}
-.shots{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}.shots.single{max-width:640px;margin-left:auto;margin-right:auto}
+.shots{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}.shots.narrow{max-width:560px;margin-left:auto;margin-right:auto}.shots.single{justify-content:center}.shots.single img{flex:none;width:auto;max-width:100%}
 .shots img{flex:var(--r) 1 0;min-width:0;width:0;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
 @media (max-width:600px){.shots{flex-direction:column}.shots img{width:100%;flex:none}}
 ul.notes{margin:0;padding-left:20px;color:var(--muted)}ul.notes li{margin-bottom:8px}
@@ -69,6 +69,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg></div><h3>Clean up</h3><p>Cut a track, erase points, spot the knots of a GPS left still, simplify.</p></div>
       <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><path d="M6 4v5a6 6 0 0 0 6 6h6M6 20v-5M15 12l3 3-3 3"/></svg></div><h3>Organise</h3><p>Rename, copy, join and reorder tracks, or merge everything into one file.</p></div>
       <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M8 7V4h6v3"/></svg></div><h3>Several files</h3><p>Open several GPX files in tabs; drag and drop them onto the window.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Screenshots</h2>
+    <div class="shots single">
+      <img src="screenshots/map.png" width="1382" height="851" style="--r:1.624" alt="A hike on the map, with its statistics and the GPS tangles found" loading="lazy">
     </div>
   </section>
   <section>

@@ -33,7 +33,7 @@ ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
 ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
 ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
 code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:15px}
-.shots{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}.shots.single{max-width:640px;margin-left:auto;margin-right:auto}
+.shots{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}.shots.narrow{max-width:560px;margin-left:auto;margin-right:auto}.shots.single{justify-content:center}.shots.single img{flex:none;width:auto;max-width:100%}
 .shots img{flex:var(--r) 1 0;min-width:0;width:0;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
 @media (max-width:600px){.shots{flex-direction:column}.shots img{width:100%;flex:none}}
 ul.notes{margin:0;padding-left:20px;color:var(--muted)}ul.notes li{margin-bottom:8px}

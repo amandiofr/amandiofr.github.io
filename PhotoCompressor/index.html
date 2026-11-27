@@ -33,7 +33,7 @@ ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
 ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
 ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
 code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:15px}
-.shots{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}.shots.single{max-width:640px;margin-left:auto;margin-right:auto}
+.shots{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}.shots.narrow{max-width:560px;margin-left:auto;margin-right:auto}.shots.single{justify-content:center}.shots.single img{flex:none;width:auto;max-width:100%}
 .shots img{flex:var(--r) 1 0;min-width:0;width:0;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
 @media (max-width:600px){.shots{flex-direction:column}.shots img{width:100%;flex:none}}
 ul.notes{margin:0;padding-left:20px;color:var(--muted)}ul.notes li{margin-bottom:8px}
@@ -69,6 +69,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></div><h3>No visible loss</h3><p>Photos stay sharp to the eye; already small ones are left alone.</p></div>
       <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Details kept</h3><p>Date, place and camera information stay in each photo.</p></div>
       <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Stays on your phone</h3><p>Everything happens on the phone: nothing is sent anywhere.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <img src="screenshots/start.png" width="540" height="590" style="--r:0.915" alt="Start screen: analyse my photos" loading="lazy">
+      <img src="screenshots/analysis.png" width="540" height="590" style="--r:0.915" alt="After the analysis: photos found and free space" loading="lazy">
     </div>
   </section>
   <section>

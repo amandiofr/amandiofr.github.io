@@ -33,7 +33,7 @@ ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
 ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
 ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
 code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:15px}
-.shots{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}.shots.single{max-width:640px;margin-left:auto;margin-right:auto}
+.shots{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}.shots.narrow{max-width:560px;margin-left:auto;margin-right:auto}.shots.single{justify-content:center}.shots.single img{flex:none;width:auto;max-width:100%}
 .shots img{flex:var(--r) 1 0;min-width:0;width:0;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
 @media (max-width:600px){.shots{flex-direction:column}.shots img{width:100%;flex:none}}
 ul.notes{margin:0;padding-left:20px;color:var(--muted)}ul.notes li{margin-bottom:8px}
@@ -69,6 +69,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></svg></div><h3>Precise</h3><p>Zoom, move the edges and corners with a magnifier for fine adjustments.</p></div>
       <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></div><h3>One file per photo</h3><p>Each photo is saved as a clean JPEG next to the page, and marked as done.</p></div>
       <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M8 7V4h6v3"/></svg></div><h3>Many pages</h3><p>Open several pages in tabs; your settings are kept for next time.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <img src="screenshots/workspace.png" width="1478" height="969" style="--r:1.525" alt="An album page: one photo done, the next one framed, turned 90°" loading="lazy">
+      <img src="screenshots/result.jpg" width="958" height="706" style="--r:1.357" alt="The extracted photo, straight and the right way up" loading="lazy">
     </div>
   </section>
   <section>
