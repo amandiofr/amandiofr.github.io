@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Généalogie Familiale</title>
+<meta name="description" content="A private family website to keep its memory alive: much more than a family tree.">
+<style>
+:root{--bg:#f6f7f5;--surface:#fff;--text:#1d2420;--muted:#5e6862;--line:#e0e4e1;--brand:#2a9bb5;--brand-dark:#0f5f73;
+--hero:linear-gradient(160deg,#0f5f73 0%,#2a9bb5 100%);--shadow:0 6px 24px rgba(20,30,25,.1)}
+@media (prefers-color-scheme:dark){:root{--bg:#101412;--surface:#18201c;--text:#e7eee9;--muted:#9eaba3;--line:#27312c;--shadow:0 6px 24px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brand)}@media (prefers-color-scheme:dark){a{color:#9cc8ff}}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+nav{position:absolute;top:14px;left:0;right:0}nav a{color:#fff;opacity:.85;font-size:15px;text-decoration:none}nav a:hover{opacity:1}
+header{position:relative;background:var(--hero);color:#fff;padding:60px 0 64px;text-align:center}
+header .icon{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+header h1{margin:18px 0 6px;font-size:40px;letter-spacing:-.5px}
+header p.tagline{margin:0 auto 28px;max-width:600px;font-size:20px;opacity:.95}
+.download{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--brand-dark);text-decoration:none;font-weight:700;font-size:19px;padding:15px 30px;border-radius:40px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.download svg{width:22px;height:22px}
+header .small{margin-top:14px;font-size:14px;opacity:.88}
+section{padding:52px 0 8px}h2{font-size:28px;margin:0 0 22px;letter-spacing:-.3px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+@media (min-width:760px){.features.c3{grid-template-columns:repeat(3,1fr)}.features.c4{grid-template-columns:repeat(4,1fr)}.features.c5{grid-template-columns:repeat(5,1fr)}}
+.icon.plain{background:#fff;padding:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.card .dot{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--brand);margin-bottom:12px}
+.card .dot svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:16px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:15px}
+ul.notes{margin:0;padding-left:20px;color:var(--muted)}ul.notes li{margin-bottom:8px}
+footer{margin-top:56px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (max-width:520px){header{padding:52px 0 48px}header h1{font-size:32px}header p.tagline{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+  <nav><div class="wrap" style="text-align:left"><a href="../">&larr; All apps</a></div></nav>
+  <div class="wrap">
+    <img class="icon plain" src="../icons/genealogie.png" alt="Généalogie Familiale icon">
+    <h1>Généalogie Familiale</h1>
+    <p class="tagline">A private family website to keep its memory alive: much more than a family tree.</p>
+    <a class="download" href="https://github.com/amandiofr/Genealogie-Familiale/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>Download</a>
+    <p class="small">Free · on your own web hosting (PHP and MySQL) · 9 languages</p>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>What it does</h2>
+    <div class="features c3">
+      <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5V12M6 15.5V12h12v3.5"/></svg></div><h3>Family tree</h3><p>Browse generation by generation; each person has a full profile.</p></div>
+      <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></div><h3>Stories and recipes</h3><p>Anecdotes, family treasures, recipes passed down, events with photos.</p></div>
+      <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Map and timeline</h3><p>Where everyone was born, and everything that happened, in order.</p></div>
+      <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14a5 5 0 0 1 6 5"/></svg></div><h3>For the whole family</h3><p>Invite relatives as readers or editors; they get an e-mail when something is added.</p></div>
+      <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 21h14"/></svg></div><h3>Your data</h3><p>Import and export GEDCOM (Ancestry, MyHeritage, Geneanet…), JSON and CSV.</p></div>
+      <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Private</h3><p>Hosted on your own server, visible only to the people you invite.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Set up</h2>
+    <div class="card">
+        <ol class="steps">
+          <li>Get a web hosting with PHP 8 and MySQL (a free one works).</li>
+          <li>Download the files, fill in <code>config.php</code> with your database details, and upload them by FTP.</li>
+          <li>Open your site and follow the setup guide on GitHub, then invite your family.</li>
+        </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <ul class="notes">
+      <li>The full step-by-step guide (hosting, database, optional Google map and translation) is on the GitHub page.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span><a href="../">All apps</a> · <a href="https://github.com/amandiofr/Genealogie-Familiale">source code on GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
