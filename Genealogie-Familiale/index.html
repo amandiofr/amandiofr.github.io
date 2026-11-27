@@ -33,6 +33,9 @@ ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
 ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
 ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
 code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:15px}
+.shots{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}.shots.single{max-width:640px;margin-left:auto;margin-right:auto}
+.shots img{flex:var(--r) 1 0;min-width:0;width:0;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+@media (max-width:600px){.shots{flex-direction:column}.shots img{width:100%;flex:none}}
 ul.notes{margin:0;padding-left:20px;color:var(--muted)}ul.notes li{margin-bottom:8px}
 .pnav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:52px}
 .pn{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow)}
@@ -67,6 +70,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15 14a5 5 0 0 1 6 5"/></svg></div><h3>For the whole family</h3><p>Invite relatives as readers or editors; they get an e-mail when something is added.</p></div>
       <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 21h14"/></svg></div><h3>Your data</h3><p>Import and export GEDCOM (Ancestry, MyHeritage, Geneanet…), JSON and CSV.</p></div>
       <div class="card"><div class="dot"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Private</h3><p>Hosted on your own server, visible only to the people you invite.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <img src="screenshots/tree.png" width="709" height="774" style="--r:0.916" alt="Family tree of a demo family, three generations" loading="lazy">
+      <img src="screenshots/profile.png" width="701" height="1035" style="--r:0.677" alt="Profile of a person: dates, family, moves and photos" loading="lazy">
+    </div>
+    <div class="shots">
+      <img src="screenshots/map.png" width="913" height="882" style="--r:1.035" alt="Family map: where everyone lived, year by year" loading="lazy">
+      <img src="screenshots/timeline.png" width="339" height="743" style="--r:0.456" alt="Timeline of births, deaths and marriages" loading="lazy">
+    </div>
+    <div class="shots">
+      <img src="screenshots/anecdotes.png" width="711" height="321" style="--r:2.215" alt="An anecdote, with the relatives it involves and reactions" loading="lazy">
+      <img src="screenshots/export.png" width="698" height="538" style="--r:1.297" alt="Export to GEDCOM, JSON or CSV, here with the site in Greek" loading="lazy">
     </div>
   </section>
   <section>
