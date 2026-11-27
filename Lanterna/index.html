@@ -13,7 +13,7 @@
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--brand)}@media (prefers-color-scheme:dark){a{color:#9cc8ff}}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-nav{position:absolute;top:16px;left:0;right:0}nav a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:16px;text-decoration:none;padding:8px 16px 8px 12px;border-radius:24px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}nav a:hover{background:rgba(255,255,255,.28)}
+header nav{position:absolute;top:16px;left:0;right:0}header nav a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:16px;text-decoration:none;padding:8px 16px 8px 12px;border-radius:24px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}header nav a:hover{background:rgba(255,255,255,.28)}
 header{position:relative;background:var(--hero);color:#fff;padding:76px 0 64px;text-align:center}
 header .icon{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
 header h1{margin:18px 0 6px;font-size:40px;letter-spacing:-.5px}
@@ -34,6 +34,12 @@ ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
 ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
 code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:15px}
 ul.notes{margin:0;padding-left:20px;color:var(--muted)}ul.notes li{margin-bottom:8px}
+.pnav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:52px}
+.pn{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;box-shadow:var(--shadow)}
+.pn:hover{border-color:var(--brand)}.pn.next{align-items:flex-end;text-align:right}
+.pn .lbl{font-size:14px;color:var(--muted);font-weight:600}.pn .nm{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}
+.pn .nm img,.pn .nm svg{width:36px;height:36px;border-radius:9px;flex:0 0 auto}
+@media (max-width:520px){.pn .nm{font-size:16px}.pn{padding:14px}}
 footer{margin-top:56px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
 .coffee{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:#fff;background:#d4572a;padding:8px 18px;border-radius:24px}.coffee:hover{background:#bf4a20}
@@ -70,6 +76,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         </ol>
     </div>
   </section>
+  <nav class="pnav"><a class="pn prev" href="../PhotoCompressor/"><span class="lbl">&larr; Previous</span><span class="nm"><svg class="mini" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#0e7c66"/><rect x="13" y="16" width="30" height="24" rx="4" fill="none" stroke="#fff" stroke-width="3"/><circle cx="28" cy="28" r="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M21 16l3-4h8l3 4" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M38 45l5-5M43 45l-5-5" stroke="#ffd54f" stroke-width="3" stroke-linecap="round"/></svg>Photo Compressor</span></a><a class="pn next" href="../GpxManager/"><span class="lbl">Next &rarr;</span><span class="nm"><img src="../icons/gpxmanager.png" alt="">GpxManager</span></a></nav>
 </main>
 <footer>
   <div class="wrap">
