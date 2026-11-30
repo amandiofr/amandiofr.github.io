@@ -72,6 +72,8 @@
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
           box-shadow: var(--shadow); display: flex; flex-direction: column; }
   .top { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  a.top { text-decoration: none; color: inherit; }
+  a.top:hover h2 { text-decoration: underline; }
   .top img, .top svg { width: 56px; height: 56px; border-radius: 14px; flex: 0 0 auto; }
   .top h2 { margin: 0; font-size: 20px; }
   .chip { display: inline-block; font-size: 13px; color: var(--muted); background: var(--chip);
@@ -108,10 +110,10 @@
   <div class="grid">
 
     <div class="card">
-      <div class="top">
+      <a class="top" href="https://amandiofr.github.io/BLRando/">
         <img src="icons/blrando.png" alt="">
         <div><h2>BLRando</h2><span class="chip">Android · Smartwatch</span></div>
-      </div>
+      </a>
       <p>A hiking map for your phone, also on your smartwatch. Follow your track, get warned when you
         stray, record your hike.</p>
       <div class="links">
@@ -121,10 +123,10 @@
     </div>
 
     <div class="card">
-      <div class="top">
+      <a class="top" href="BLBrowser/">
         <img src="icons/blbrowser.png" alt="">
         <div><h2>BLBrowser</h2><span class="chip">Android · Android TV</span></div>
-      </div>
+      </a>
       <p>A full-screen browser with nothing around the page: no address bar, no tabs. Ads, trackers and cookie
         banners are blocked.</p>
       <div class="links">
@@ -134,7 +136,7 @@
     </div>
 
     <div class="card">
-      <div class="top">
+      <a class="top" href="PhotoCompressor/">
         <svg viewBox="0 0 56 56" aria-hidden="true">
           <rect width="56" height="56" rx="14" fill="#0e7c66"/>
           <rect x="13" y="16" width="30" height="24" rx="4" fill="none" stroke="#fff" stroke-width="3"/>
@@ -143,7 +145,7 @@
           <path d="M38 45l5-5M43 45l-5-5" stroke="#ffd54f" stroke-width="3" stroke-linecap="round"/>
         </svg>
         <div><h2>Photo Compressor</h2><span class="chip">Android</span></div>
-      </div>
+      </a>
       <p>Free up phone storage in one tap: your photos are compressed on the phone, no cloud, no visible loss
         of quality.</p>
       <div class="links">
@@ -153,10 +155,10 @@
     </div>
 
     <div class="card">
-      <div class="top">
+      <a class="top" href="Lanterna/">
         <img src="icons/lanterna.png" alt="">
         <div><h2>Lanterna</h2><span class="chip">Android</span></div>
-      </div>
+      </a>
       <p>A flashlight and nothing else: tap the icon to light up, tap again to turn off. No screen, no ads.</p>
       <div class="links">
         <a class="btn main" href="Lanterna/">Discover</a>
@@ -165,10 +167,10 @@
     </div>
 
     <div class="card">
-      <div class="top">
+      <a class="top" href="GpxManager/">
         <img src="icons/gpxmanager.png" alt="">
         <div><h2>GpxManager</h2><span class="chip">Windows</span></div>
-      </div>
+      </a>
       <p>See your GPS tracks on a map and clean them up: remove noise, see the stats, edit and merge tracks.</p>
       <div class="links">
         <a class="btn main" href="GpxManager/">Discover</a>
@@ -177,7 +179,7 @@
     </div>
 
     <div class="card">
-      <div class="top">
+      <a class="top" href="PhotoExtractor/">
         <svg viewBox="0 0 56 56" aria-hidden="true">
           <rect width="56" height="56" rx="14" fill="#8e4dbf"/>
           <rect x="9" y="12" width="38" height="32" rx="3" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.55"/>
@@ -187,7 +189,7 @@
           </g>
         </svg>
         <div><h2>PhotoExtractor</h2><span class="chip">Windows</span></div>
-      </div>
+      </a>
       <p>Digitise old photo albums: take each photo out of a scanned page, straightened, one clean picture per photo.</p>
       <div class="links">
         <a class="btn main" href="PhotoExtractor/">Discover</a>
@@ -196,10 +198,10 @@
     </div>
 
     <div class="card">
-      <div class="top">
+      <a class="top" href="BestPics/">
         <img src="icons/bestpics.png" alt="">
         <div><h2>BestPics</h2><span class="chip">Windows</span></div>
-      </div>
+      </a>
       <p>Back from a bird photo outing? It picks the best shots for you: sharp, close, eye visible, one per burst. RAW or JPEG.</p>
       <div class="links">
         <a class="btn main" href="BestPics/">Discover</a>
@@ -208,10 +210,10 @@
     </div>
 
     <div class="card">
-      <div class="top">
+      <a class="top" href="KodiMoveMovie/">
         <img src="icons/kodimovemovie.png" alt="">
         <div><h2>KodiMoveMovie</h2><span class="chip">Kodi add-on</span></div>
-      </div>
+      </a>
       <p>Move a movie to another folder from Kodi's menu, without losing its poster, summary and other details.</p>
       <div class="links">
         <a class="btn main" href="KodiMoveMovie/">Discover</a>
@@ -220,10 +222,10 @@
     </div>
 
     <div class="card">
-      <div class="top">
+      <a class="top" href="Genealogie-Familiale/">
         <img src="icons/genealogie.png" alt="">
         <div><h2>Généalogie Familiale</h2><span class="chip">Web, self-hosted</span></div>
-      </div>
+      </a>
       <p>A family website to keep its memory alive: family tree, photos, stories, recipes and more.</p>
       <div class="links">
         <a class="btn main" href="Genealogie-Familiale/">Discover</a>
