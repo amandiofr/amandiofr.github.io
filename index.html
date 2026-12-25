@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>amandiofr — apps and tools</title>
-<meta name="description" content="Small, free apps and tools: hiking map, browser, flashlight, photo, bird photography and GPS track tools.">
+<title>amandiofr — free apps for family, photos and hiking</title>
+<meta name="description" content="Free apps and tools: hiking map, browser, flashlight, photo, bird photography and GPS track tools.">
 <link rel="canonical" href="https://amandiofr.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amandiofr.github.io/">
-<meta property="og:title" content="Apps and tools">
-<meta property="og:description" content="Small, free apps that do one thing well: for hiking, browsing, photos and GPS tracks.">
+<meta property="og:title" content="Family, photo, hiking: free apps">
+<meta property="og:description" content="Free, ad-free apps that stick to the essentials.">
 <meta property="og:image" content="https://amandiofr.github.io/hero/1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/blrando.png">
@@ -50,7 +50,7 @@
   a { color: var(--link); }
   .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
 
-  header { position: relative; overflow: hidden; background: var(--hero); color: #fff; padding: 52px 0 56px; }
+  header { position: relative; overflow: hidden; background: var(--hero); color: #fff; padding: 26px 0 32px; }
   /* One of my hiking photos, picked at random on each visit, fading in on the right */
   header::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: min(62%, 760px);
                   background: var(--hero-img, url(hero/1.jpg)) center / cover;
@@ -64,8 +64,27 @@
           text-decoration: none; padding: 6px 14px; border-radius: 20px;
           background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); }
   .lang:hover { background: rgba(255,255,255,0.28); }
-  header h1 { margin: 0 0 8px; font-size: 38px; letter-spacing: -0.5px; }
-  header p { margin: 0; max-width: 620px; font-size: 19px; opacity: 0.92; }
+  header h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  header p { margin: 0; font-size: 19px; opacity: 0.92; }
+
+  /* Galaxy of themes, in the place of a title, drawn by galaxy.js. Without it: a plain row of links */
+  .galaxy { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 24px 16px 16px; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .galaxy canvas, .galaxy .core { display: none; }
+  .galaxy.live { display: block; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 2;
+                 max-width: none; padding: 0; overflow: hidden; }
+  .galaxy.live + .wrap { padding-top: 150px; pointer-events: none; }
+  .galaxy.live canvas { display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+                        opacity: 0.6; filter: blur(0.4px); }
+  /* Drawn face in the core: light lines, barely recognisable on purpose. Words of the far side
+     pass behind it, the near ones in front */
+  .galaxy.live .core { display: block; position: absolute; height: 184px; padding: 29px; width: auto; z-index: 50; opacity: 0.8;
+                       transform: translate(-50%, -50%); pointer-events: none; }
+  .theme { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; line-height: 1.2; }
+  .theme.main { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+  .theme.small { font-size: 12px; font-weight: 500; }
+  .galaxy.live .theme { position: absolute; top: 0; left: 0; padding: 3px 8px; white-space: nowrap;
+                        transform-origin: 50% 100%; will-change: transform; backface-visibility: hidden; text-shadow: 0 0 5px #0f2a22, 0 0 12px #0f2a22; }
+  .theme:hover, .theme:focus-visible { color: #ffd696; }
 
   main.wrap { padding-top: 36px; padding-bottom: 8px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
@@ -89,19 +108,48 @@
             background: #d4572a; padding: 8px 18px; border-radius: 24px; }
   .coffee:hover { background: #bf4a20; }
   footer { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
-  @media (max-width: 520px) { header h1 { font-size: 30px; } header p { font-size: 17px; }
-                              header::after { width: 100%; opacity: 0.4; } }
+  @media (max-width: 640px) { header { padding: 50px 0 32px; } header p { font-size: 17px; }
+                              header::after { width: 100%; opacity: 0.4; }
+                              .galaxy.live + .wrap { padding-top: 158px; }
+                              .theme { font-size: 13px; } .theme.main { font-size: 22px; } .theme.small { font-size: 11px; }
+                              .galaxy.live .core { height: 156px; padding: 26px; } }
 </style>
 <script>/* random header photo */ (function () { var n = 1 + Math.floor(Math.random() * 6);
   document.documentElement.style.setProperty('--hero-img', 'url(hero/' + n + '.jpg)'); })();</script>
+<script src="galaxy.js" defer></script>
 </head>
 <body>
 
 <header>
   <a class="lang" href="fr/" lang="fr" onclick="try{localStorage.setItem('lang','fr')}catch(e){}">Français</a>
+  <h1>Family, photo, hiking: free apps</h1>
+  <nav class="galaxy" aria-label="Themes">
+    <canvas aria-hidden="true"></canvas>
+    <img class="core" src="core.webp" alt="">
+    <a class="theme main" href="Genealogie-Familiale/">Family</a>
+    <a class="theme main" href="PhotoCompressor/">Photo</a>
+    <a class="theme main" href="https://amandiofr.github.io/BLRando/">Hiking</a>
+    <a class="theme" href="PhotoExtractor/">Memories</a>
+    <a class="theme" href="BestBirdPics/">Birds</a>
+    <a class="theme" href="GpxManager/">GPS tracks</a>
+    <a class="theme" href="KodiMoveMovie/">Movies</a>
+    <a class="theme" href="BLBrowser/">Web</a>
+    <a class="theme" href="Lanterna/">Light</a>
+    <a class="theme small" href="https://amandiofr.github.io/BLRando/">Trails</a>
+    <a class="theme small" href="Genealogie-Familiale/">Ancestors</a>
+    <a class="theme small" href="PhotoExtractor/">Albums</a>
+    <a class="theme small" href="BLBrowser/">TV</a>
+    <a class="theme small" href="BestBirdPics/">Nature</a>
+    <a class="theme small" href="GpxManager/">Maps</a>
+    <a class="theme small" href="Genealogie-Familiale/">Recipes</a>
+    <a class="theme small" href="https://amandiofr.github.io/BLRando/">Watch</a>
+    <a class="theme small" href="PhotoCompressor/">Storage</a>
+    <a class="theme small" href="Genealogie-Familiale/">Stories</a>
+    <a class="theme small" href="BLBrowser/">No ads</a>
+    <a class="theme small" href="Lanterna/">Night</a>
+  </nav>
   <div class="wrap">
-    <h1>Apps and tools</h1>
-    <p>Small, free apps that do one thing well: for hiking, browsing, photos and GPS tracks.</p>
+    <p>Free, ad-free apps that stick to the essentials.</p>
   </div>
 </header>
 
