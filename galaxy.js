@@ -88,11 +88,11 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     /* Large and almost edge-on, centred near the top left corner: the outer part runs out of the
-       header; the main themes always stay inside */
+       header. On a phone the main themes leave it too, on the left, each in turn */
     var narrow = W < 640;
     tilt = narrow ? 0.22 : 0.15;
     roll = narrow ? 0 : 0.05;
-    cx = narrow ? W * 0.3 : Math.max(240, W * 0.19);
+    cx = narrow ? W * 0.18 : Math.max(240, W * 0.19);
     cy = narrow ? 112 : 70;
     R = narrow ? W * 0.7 : 430;
     if (core) { core.style.left = cx + 'px'; core.style.top = cy + 6 + 'px'; }
@@ -189,11 +189,11 @@
     var taken = fixed.slice();
     themes.forEach(function (p) {
       var s = 0.72 + 0.36 * p.f;
-      var x = p.main ? Math.max(p.sx, p.w * s / 2 + 10) : p.sx;   // a main word stops at the left edge
+      var x = p.sx;
       /* Own layer (will-change in the page) and a tiny rotation: the browser then moves the word by
          fractions of a pixel instead of snapping its letters to whole pixels, which made it shake */
       p.el.style.transform = 'translate(' + x.toFixed(3) + 'px,' + (p.sy + (p.main ? 8 : -3) * p.k).toFixed(3) + 'px) translate(-50%,-100%) rotate(0.02deg) scale(' + s.toFixed(4) + ')';
-      var seen = p.main ? 1 : Math.max(0, Math.min(1, (p.sx - 25) / 45, (W - 25 - p.sx) / 45));   // fades out at the edges
+      var seen = p.main ? Math.max(0, Math.min(1, (x - p.w * s / 2 + 20) / 24)) : Math.max(0, Math.min(1, (p.sx - 25) / 45, (W - 25 - p.sx) / 45));   // fades out at the edges
       /* A small word fades out before it touches a more important one */
       var foot = p.sy + (p.main ? 8 : -3) * p.k - 3 * s;
       var me = { l: x - p.w * s / 2, r: x + p.w * s / 2, t: foot - p.h * s, b: foot };
