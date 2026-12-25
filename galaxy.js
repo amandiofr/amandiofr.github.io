@@ -88,13 +88,13 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     /* Large and almost edge-on, centred near the top left corner: the outer part runs out of the
-       header, the inner orbit (main themes) always stays inside */
+       header; the main themes always stay inside */
     var narrow = W < 640;
     tilt = narrow ? 0.22 : 0.15;
     roll = narrow ? 0 : 0.05;
-    cx = narrow ? W * 0.42 : Math.max(240, W * 0.19);
+    cx = narrow ? W * 0.3 : Math.max(240, W * 0.19);
     cy = narrow ? 112 : 70;
-    R = narrow ? (cx - 40) / 0.44 : 430;
+    R = narrow ? W * 0.7 : 430;
     if (core) { core.style.left = cx + 'px'; core.style.top = cy + 6 + 'px'; }
     /* Room taken by each word, and by the fixed texts of the header */
     themes.forEach(function (p) { p.w = p.el.offsetWidth - 16; p.h = p.el.offsetHeight - 6; });
@@ -189,20 +189,21 @@
     var taken = fixed.slice();
     themes.forEach(function (p) {
       var s = 0.72 + 0.36 * p.f;
+      var x = p.main ? Math.max(p.sx, p.w * s / 2 + 10) : p.sx;   // a main word stops at the left edge
       /* Own layer (will-change in the page) and a tiny rotation: the browser then moves the word by
          fractions of a pixel instead of snapping its letters to whole pixels, which made it shake */
-      p.el.style.transform = 'translate(' + p.sx.toFixed(3) + 'px,' + (p.sy + (p.main ? 8 : -3) * p.k).toFixed(3) + 'px) translate(-50%,-100%) rotate(0.02deg) scale(' + s.toFixed(4) + ')';
+      p.el.style.transform = 'translate(' + x.toFixed(3) + 'px,' + (p.sy + (p.main ? 8 : -3) * p.k).toFixed(3) + 'px) translate(-50%,-100%) rotate(0.02deg) scale(' + s.toFixed(4) + ')';
       var seen = p.main ? 1 : Math.max(0, Math.min(1, (p.sx - 25) / 45, (W - 25 - p.sx) / 45));   // fades out at the edges
       /* A small word fades out before it touches a more important one */
       var foot = p.sy + (p.main ? 8 : -3) * p.k - 3 * s;
-      var me = { l: p.sx - p.w * s / 2, r: p.sx + p.w * s / 2, t: foot - p.h * s, b: foot };
+      var me = { l: x - p.w * s / 2, r: x + p.w * s / 2, t: foot - p.h * s, b: foot };
       if (p.small) taken.forEach(function (o) {
         var gap = Math.max((Math.max(me.l - o.r, o.l - me.r) - 4) / 14, (Math.max(me.t - o.b, o.t - me.b) + 1) / 5);
         seen *= Math.max(0, Math.min(1, gap));
       });
       if (seen > 0.05) taken.push(me);
       if (core && p.f < 0.5) {            // eclipsed while it passes behind the face
-        var side = (Math.abs(p.sx - cx) / (core.offsetWidth * 0.33 + p.w * s / 2) - 0.7) / 0.35;
+        var side = (Math.abs(x - cx) / (core.offsetWidth * 0.33 + p.w * s / 2) - 0.7) / 0.35;
         seen *= Math.max(0.1, Math.min(1, Math.max(side, 1 - (0.5 - p.f) / 0.12)));
       }
       p.el.style.opacity = p.on ? 1 : (seen * (p.small ? 0.4 + 0.4 * p.f : 0.45 + 0.55 * p.f)).toFixed(3);
